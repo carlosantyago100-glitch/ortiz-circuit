@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carlos Santiago Ortiz Reyes · Portafolio</title>
+<meta name="description" content="Portafolio de Carlos Santiago Ortiz Reyes: desarrollo de software multiplataforma y electrónica.">
+<meta name="theme-color" content="#121210">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#121210; --ink-2:#1b1b18; --line:#2e2d28;
+  --paper:#f1ece2; --paper-2:#e6dfd1; --muted:#8f8a7e;
+  --copper:#d98a3d; --led:#ff5b3a; --green:#7fbf6a;
+  --serif:"Instrument Serif",Georgia,serif;
+  --sans:"Inter Tight",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--paper);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+.mono{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:var(--paper);color:var(--ink);padding:.5rem 1rem;z-index:99}
+
+/* nav */
+header{position:sticky;top:0;z-index:50;background:rgba(18,18,16,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{font-weight:800;letter-spacing:.02em;text-decoration:none;display:flex;align-items:center;gap:.6rem}
+.brand .dot{width:9px;height:9px;border-radius:50%;background:var(--led);box-shadow:0 0 10px var(--led);animation:blink 2.4s infinite}
+@keyframes blink{0%,70%,100%{opacity:1}75%,90%{opacity:.25}}
+.nav ul{display:flex;gap:2rem;list-style:none}
+.nav ul a{text-decoration:none;color:var(--muted);transition:color .2s}
+.nav ul a:hover{color:var(--paper)}
+.menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--paper);padding:.45rem .7rem;font-family:var(--mono);font-size:.7rem;cursor:pointer}
+
+/* hero */
+.hero{position:relative;padding:clamp(4rem,10vw,8rem) 0 4rem;overflow:hidden}
+.hero svg.traces{position:absolute;inset:0;width:100%;height:100%;opacity:.18;pointer-events:none}
+.hero .tag{color:var(--copper)}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(3.2rem,9vw,7.6rem);line-height:.95;margin:1.4rem 0 1.6rem;letter-spacing:-.01em}
+.hero h1 em{color:var(--copper)}
+.hero p.lead{max-width:560px;font-size:1.12rem;color:#cfc9bc}
+.specs{display:grid;grid-template-columns:repeat(4,1fr);margin-top:3.5rem;border-top:1px solid var(--line)}
+.specs div{padding:1.1rem 1rem 0 0;border-right:1px solid var(--line);margin-right:1rem}
+.specs div:last-child{border:0}
+.specs span{display:block;color:var(--muted);margin-bottom:.3rem}
+.specs b{font-weight:500}
+.cta{display:flex;gap:1rem;margin-top:2.4rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.9rem 1.4rem;text-decoration:none;border:1px solid var(--paper);font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;transition:.2s}
+.btn.solid{background:var(--paper);color:var(--ink)}
+.btn:hover{background:var(--copper);border-color:var(--copper);color:var(--ink)}
+
+/* sections */
+section{padding:6rem 0;border-top:1px solid var(--line)}
+.sec-head{display:flex;align-items:baseline;gap:1.2rem;margin-bottom:3rem}
+.sec-head .ref{color:var(--copper)}
+.sec-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.4rem,5vw,3.8rem);line-height:1}
+
+/* about */
+.about{display:grid;grid-template-columns:1.1fr 1fr;gap:4rem}
+.about p{color:#d6d0c3;margin-bottom:1.1rem;font-size:1.05rem}
+.about p strong{color:var(--paper);font-weight:600}
+.paths{display:grid;gap:1rem}
+.path{border:1px solid var(--line);padding:1.4rem 1.5rem;background:var(--ink-2);position:relative}
+.path::before{content:"";position:absolute;left:-1px;top:-1px;width:28px;height:2px;background:var(--copper)}
+.path .mono{color:var(--muted)}
+.path h3{font-family:var(--serif);font-weight:400;font-size:1.7rem;margin:.3rem 0 .2rem}
+.path p{margin:0;font-size:.95rem;color:#bdb7aa}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:3.5rem}
+.skill{background:var(--ink);padding:1.5rem}
+.skill .mono{color:var(--copper);margin-bottom:.9rem;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.chips span{font-size:.85rem;border:1px solid var(--line);padding:.25rem .65rem;color:#d6d0c3}
+
+/* projects */
+.project{margin-bottom:6rem}
+.project:last-child{margin-bottom:0}
+.p-top{display:grid;grid-template-columns:1fr 1.25fr;gap:3rem;align-items:start;margin-bottom:2rem}
+.p-num{font-family:var(--serif);font-size:5rem;line-height:.8;color:var(--copper)}
+.p-meta{display:flex;gap:.6rem;flex-wrap:wrap;margin:1.2rem 0 .8rem}
+.badge{font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;padding:.3rem .6rem;border:1px solid var(--line);color:var(--muted)}
+.badge.hot{border-color:var(--copper);color:var(--copper)}
+.project h3{font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,4.5vw,3.4rem);line-height:1}
+.p-body p{color:#d6d0c3;margin-bottom:1rem}
+.p-body dl{display:grid;grid-template-columns:110px 1fr;gap:.6rem 1rem;margin-top:1.4rem;padding-top:1.4rem;border-top:1px solid var(--line)}
+.p-body dt{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding-top:.2rem}
+.p-body dd{font-size:.95rem}
+
+.gallery{display:grid;gap:12px}
+.g-opium{grid-template-columns:repeat(6,1fr)}
+.g-opium .a{grid-column:1/-1}
+.g-opium .b{grid-column:span 4}
+.g-opium .c{grid-column:span 2}
+.g-opium .d{grid-column:span 3}
+.g-opium .e{grid-column:span 3}
+.gallery figure{overflow:hidden;background:var(--ink-2);cursor:zoom-in;border:1px solid var(--line)}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.gallery figure:hover img{transform:scale(1.03)}
+
+.electro{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.electro figure{cursor:zoom-in;border:1px solid var(--line);position:relative}
+.electro figure::after{content:"FIG. 02 — MAQUETA";position:absolute;left:12px;bottom:12px;font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;background:var(--ink);padding:.3rem .55rem;color:var(--copper)}
+.systems{list-style:none;display:grid;gap:.8rem;margin-top:1.4rem}
+.systems li{display:flex;gap:.9rem;align-items:flex-start;padding:.9rem 1rem;border:1px solid var(--line);background:var(--ink-2)}
+.systems li i{flex:none;width:10px;height:10px;border-radius:50%;margin-top:.45rem;background:var(--led);box-shadow:0 0 8px var(--led)}
+.systems li:nth-child(2) i{background:var(--copper);box-shadow:0 0 8px var(--copper)}
+.systems li:nth-child(3) i{background:var(--green);box-shadow:0 0 8px var(--green)}
+.systems li:nth-child(4) i{background:#e9d9a6;box-shadow:0 0 8px #e9d9a6}
+.systems b{display:block;font-weight:600}
+.systems span{font-size:.9rem;color:#bdb7aa}
+
+.minis{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.mini{border:1px solid var(--line);background:var(--ink-2);padding:1.8rem}
+.mini h4{font-family:var(--serif);font-weight:400;font-size:1.9rem;margin:.6rem 0 .6rem;line-height:1.05}
+.mini p{color:#bdb7aa;font-size:.95rem}
+.term{margin-top:1.2rem;background:#0b0b0a;border:1px solid var(--line);padding:1rem;font-family:var(--mono);font-size:.78rem;color:#cfc9bc;overflow-x:auto;white-space:pre}
+.term .k{color:var(--copper)}.term .c{color:var(--muted)}
+.er{margin-top:1.2rem;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.er .t{border:1px solid var(--paper-2);font-family:var(--mono);font-size:.7rem;min-width:130px}
+.er .t div{padding:.3rem .6rem;border-bottom:1px solid var(--line)}
+.er .t div:first-child{background:var(--paper);color:var(--ink);font-weight:500}
+.er .t div:last-child{border:0}
+.er .rel{font-family:var(--mono);color:var(--copper);font-size:.8rem}
+
+/* contact */
+.contact{background:var(--paper);color:var(--ink);border:0}
+.contact .sec-head .ref{color:#a5612a}
+.contact-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:3rem;align-items:end}
+.contact p{font-size:1.15rem;max-width:520px}
+.links{display:grid;gap:0;border-top:1px solid #cbc3b3}
+.links a{display:flex;justify-content:space-between;padding:1.1rem 0;border-bottom:1px solid #cbc3b3;text-decoration:none;font-weight:500;transition:padding .2s}
+.links a:hover{padding-left:.6rem;color:#a5612a}
+.big{font-family:var(--sans);font-weight:800;font-size:clamp(3.4rem,13vw,11rem);line-height:.85;letter-spacing:-.04em;margin-top:5rem;color:var(--ink)}
+footer{background:var(--paper);color:#6d675c;border-top:1px solid #cbc3b3;padding:1.4rem 0}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+/* lightbox */
+.lb{position:fixed;inset:0;background:rgba(10,10,9,.94);display:none;align-items:center;justify-content:center;z-index:100;padding:4vw;cursor:zoom-out}
+.lb.on{display:flex}
+.lb img{max-height:90vh;max-width:100%;object-fit:contain}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.brand .dot{animation:none}}
+
+@media (max-width:860px){
+  .nav ul{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--ink);border-bottom:1px solid var(--line)}
+  .nav ul.open{display:flex}
+  .nav ul li a{display:block;padding:1rem 4vw;border-top:1px solid var(--line)}
+  .menu-btn{display:block}
+  .specs{grid-template-columns:1fr 1fr;row-gap:1rem}
+  .specs div:nth-child(2){border:0}
+  .about,.p-top,.electro,.minis,.contact-grid{grid-template-columns:1fr;gap:2rem}
+  .g-opium .b,.g-opium .c,.g-opium .d,.g-opium .e{grid-column:1/-1}
+  section{padding:4.5rem 0}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<header>
+  <nav class="nav wrap" aria-label="Principal">
+    <a class="brand" href="#inicio"><span class="dot" aria-hidden="true"></span>C.S. ORTIZ</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul id="menu">
+      <li><a class="mono" href="#perfil">Perfil</a></li>
+      <li><a class="mono" href="#proyectos">Proyectos</a></li>
+      <li><a class="mono" href="#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+<!-- HERO -->
+<div class="hero" id="inicio">
+  <svg class="traces" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g fill="none" stroke="#d98a3d" stroke-width="1.4">
+      <path d="M700 60 H880 V180 H1200"/><path d="M760 120 H940 V300 H1200"/>
+      <path d="M820 520 H1000 V400 H1200"/><path d="M640 560 H760 V460 H900"/>
+      <path d="M980 60 V20"/><path d="M1060 300 V240 H1140"/>
+    </g>
+    <g fill="#d98a3d"><circle cx="700" cy="60" r="5"/><circle cx="760" cy="120" r="5"/><circle cx="820" cy="520" r="5"/><circle cx="640" cy="560" r="5"/><circle cx="900" cy="460" r="5"/><circle cx="1140" cy="240" r="5"/></g>
+  </svg>
+  <div class="wrap" style="position:relative">
+    <span class="mono tag">Portafolio — 2026</span>
+    <h1>Carlos Santiago<br><em>Ortiz Reyes</em></h1>
+    <p class="lead">Desarrollo software multiplataforma y vengo de la electrónica. Me gusta que las cosas se vean bien y que también funcionen bien, en una página web o en un circuito.</p>
+    <div class="cta">
+      <a class="btn solid" href="#proyectos">Ver proyectos →</a>
+      <a class="btn" href="#contacto">Contacto</a>
+    </div>
+    <div class="specs">
+      <div><span class="mono">Formación</span><b>TSU en Desarrollo de Software Multiplataforma</b></div>
+      <div><span class="mono">Escuela</span><b>Universidad Tecnológica de Tijuana</b></div>
+      <div><span class="mono">Base técnica</span><b>Carrera técnica en Electrónica</b></div>
+      <div><span class="mono">Ubicación</span><b>Tijuana, B.C., México</b></div>
+    </div>
+  </div>
+</div>
+
+<!-- PERFIL -->
+<section id="perfil">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="mono ref">§01</span><h2>Perfil</h2></div>
+    <div class="about">
+      <div class="rv">
+        <p>Soy estudiante de <strong>TSU en Desarrollo de Software Multiplataforma</strong> en la Universidad Tecnológica de Tijuana. Antes de entrar al software estudié una <strong>carrera técnica en electrónica</strong>, así que me acostumbré a pensar en cómo se conecta cada parte de un sistema.</p>
+        <p>Hoy trabajo en diseño de interfaces, sitios en WordPress, bases de datos y programación en Python. Lo que más disfruto es la parte de diseño: crear una identidad visual y llevarla a algo real que la gente pueda usar.</p>
+      </div>
+      <div class="paths rv">
+        <div class="path"><span class="mono">Ruta A</span><h3>Software</h3><p>Diseño UI en Figma, sitios y tiendas en WordPress, modelado de datos y programación orientada a objetos.</p></div>
+        <div class="path"><span class="mono">Ruta B</span><h3>Electrónica</h3><p>Circuitos, cableado e instalaciones eléctricas aplicadas a proyectos físicos.</p></div>
+      </div>
+    </div>
+
+    <div class="skills rv">
+      <div class="skill"><span class="mono">Diseño</span><div class="chips"><span>Figma</span><span>Canva</span><span>Illustrator</span><span>Coolors</span><span>CapCut</span><span>Mockups</span></div></div>
+      <div class="skill"><span class="mono">Web</span><div class="chips"><span>WordPress</span><span>Elementor</span><span>WooCommerce</span><span>HTML / CSS</span></div></div>
+      <div class="skill"><span class="mono">Programación y datos</span><div class="chips"><span>Python</span><span>POO</span><span>Modelo E-R</span><span>Modelo relacional</span><span>draw.io</span></div></div>
+      <div class="skill"><span class="mono">Calidad y UX</span><div class="chips"><span>PageSpeed / Lighthouse</span><span>Microsoft Clarity</span><span>WP Fastest Cache</span><span>Pruebas de software</span></div></div>
+      <div class="skill"><span class="mono">Electrónica</span><div class="chips"><span>Circuitos</span><span>Cableado</span><span>Instalación eléctrica</span><span>Iluminación</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROYECTOS -->
+<section id="proyectos">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="mono ref">§02</span><h2>Proyectos</h2></div>
+
+    <!-- OPIUM -->
+    <article class="project">
+      <div class="p-top">
+        <div class="rv">
+          <div class="p-num">01</div>
+          <div class="p-meta"><span class="badge hot">Diseño + Web</span><span class="badge">Académico</span></div>
+          <h3>OPIUM — tienda de ropa de diseñador</h3>
+        </div>
+        <div class="p-body rv">
+          <p>OPIUM es una marca de ropa de diseñador que creé desde cero. En el primer parcial diseñé la identidad y las pantallas en Figma; en el segundo la convertí en una tienda en línea real con WordPress, Elementor y WooCommerce.</p>
+          <p>Mantuve el estilo de la marca: negro y crema, letras serif, un logotipo enorme, menú fijo y carrito. Agregué una sección que cuenta el proceso artesanal con un botón para pedir cita, fichas de producto con tallas y una bolsa de compra con subtotal. Probé todo el flujo como si fuera un cliente.</p>
+          <dl>
+            <dt>Herramientas</dt><dd>Figma · WordPress · Elementor · WooCommerce</dd>
+            <dt>Calidad</dt><dd>PageSpeed / Lighthouse · Microsoft Clarity · página 404 y login personalizados</dd>
+            <dt>Resultado</dt><dd>Flujo completo: inicio → producto → tallas → bolsa → finalizar compra</dd>
+          </dl>
+        </div>
+      </div>
+      <div class="gallery g-opium">
+        <figure class="a rv"><img src="img/opium-hero.jpg" alt="Inicio de la tienda OPIUM con el logotipo grande sobre fotografía en blanco y negro" loading="lazy"></figure>
+        <figure class="b rv"><img src="img/opium-taller.jpg" alt="Sección 'Hecho a mano, lejos del ruido' con el proceso de patronaje, confección y acabados" loading="lazy"></figure>
+        <figure class="c rv"><img src="img/opium-bolsa.jpg" alt="Bolsa de compra con subtotal de $3,750 y botón para finalizar compra" loading="lazy"></figure>
+        <figure class="d rv"><img src="img/opium-producto.jpg" alt="Ficha de producto Chaqueta Moto 01 con selector de tallas XS a XL" loading="lazy"></figure>
+        <figure class="e rv"><img src="img/opium-footer.jpg" alt="Pie de página de OPIUM con el logotipo en grande" loading="lazy"></figure>
+      </div>
+    </article>
+
+    <!-- BBQ HOUSE -->
+    <article class="project">
+      <div class="p-top">
+        <div class="rv">
+          <div class="p-num">02</div>
+          <div class="p-meta"><span class="badge hot">Electrónica</span><span class="badge">Proyecto en equipo</span></div>
+          <h3>BBQ House — maqueta de casa con instalaciones</h3>
+        </div>
+        <div class="p-body rv">
+          <p>Proyecto de mi carrera técnica en electrónica, hecho en equipo. Construimos una maqueta de una casa de dos niveles con su terreno, jardín y cerca, e integramos las instalaciones que tendría una casa real.</p>
+        </div>
+      </div>
+      <div class="electro">
+        <figure class="rv"><img src="img/bbq-house.jpg" alt="Maqueta BBQ House: casa blanca de dos niveles con jardín, fuente, cerca blanca, postes de luz y tanque de gas en el techo" loading="lazy"></figure>
+        <div class="rv">
+          <ul class="systems">
+            <li><i></i><div><b>Tablero eléctrico</b><span>Panel lateral con indicadores LED y señalización de peligro.</span></div></li>
+            <li><i></i><div><b>Gas</b><span>Tanque estacionario y cilindro en la azotea.</span></div></li>
+            <li><i></i><div><b>Exterior</b><span>Postes de iluminación en el jardín, cableado aéreo y fuente.</span></div></li>
+            <li><i></i><div><b>Interior</b><span>Apagadores y contactos montados en la fachada.</span></div></li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- OTROS -->
+    <article class="project">
+      <div class="p-top">
+        <div class="rv">
+          <div class="p-num">03</div>
+          <div class="p-meta"><span class="badge hot">Código + Datos</span><span class="badge">Académico</span></div>
+          <h3>Otros trabajos</h3>
+        </div>
+        <div class="p-body rv"><p>Prácticas de programación y bases de datos de la carrera.</p></div>
+      </div>
+      <div class="minis">
+        <div class="mini rv">
+          <span class="badge">Python · POO</span>
+          <h4>Sistema de universidad</h4>
+          <p>Programa con clases Universidad, Estudiante, Profesor, Materia y Horario para asignar materias con horario a alumnos y profesores.</p>
+<div class="term"><span class="c"># sistema_universidad.py</span>
+<span class="k">class</span> Materia:
+    <span class="k">def</span> __init__(self, nombre, horario):
+        self.nombre = nombre
+        self.horario = horario</div>
+        </div>
+        <div class="mini rv">
+          <span class="badge">Bases de datos</span>
+          <h4>Diagramas E-R y modelo relacional</h4>
+          <p>Diseño de bases de datos en draw.io: diagramas entidad-relación y su conversión a modelo relacional con llaves primarias y foráneas.</p>
+          <div class="er">
+            <div class="t"><div>LLAVE</div><div>PK id_llave</div><div>tipo</div></div>
+            <span class="rel">1 ──&lt; N</span>
+            <div class="t"><div>MOVIMIENTO</div><div>PK id_mov</div><div>FK id_llave</div></div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="contact" id="contacto">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="mono ref">§03</span><h2>Contacto</h2></div>
+    <div class="contact-grid">
+      <p class="rv">¿Tienes un proyecto de diseño, una página web o algo que mezcle software y electrónica? Escríbeme.</p>
+      <div class="links rv">
+        <a href="mailto:tucorreo@ejemplo.com"><span>Correo</span><span>→</span></a>
+        <a href="https://github.com/" target="_blank" rel="noopener"><span>GitHub</span><span>↗</span></a>
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener"><span>LinkedIn</span><span>↗</span></a>
+      </div>
+    </div>
+    <div class="big" aria-hidden="true">C.S. ORTIZ</div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span class="mono">© 2026 Carlos Santiago Ortiz Reyes</span><span class="mono">Tijuana, B.C.</span></div></footer>
+
+<div class="lb" id="lb" role="dialog" aria-label="Imagen ampliada"><img alt=""></div>
+
+<script>
+const btn=document.querySelector('.menu-btn'),menu=document.getElementById('menu');
+btn.addEventListener('click',()=>{const o=menu.classList.toggle('open');btn.setAttribute('aria-expanded',o)});
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');btn.setAttribute('aria-expanded',false)}));
+const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+document.querySelectorAll('figure img').forEach(i=>i.parentElement.addEventListener('click',()=>{lbi.src=i.src;lbi.alt=i.alt;lb.classList.add('on')}));
+lb.addEventListener('click',()=>lb.classList.remove('on'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
